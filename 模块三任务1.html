@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>旅游电子商务 · 模块三 · 任务1 · 认识内容营销</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a6bff;
+            --primary-light: #e8f0fe;
+            --primary-dark: #0d47a1;
+            --secondary: #00bcd4;
+            --bg: #f5f9ff;
+            --card-bg: #ffffff;
+            --text: #1a2332;
+            --text-light: #5a6b7c;
+            --border: #dce4ec;
+            --shadow: 0 8px 28px rgba(26, 107, 255, 0.08);
+            --radius: 16px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --font: 'Segoe UI', 'PingFang SC', Roboto, system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            padding: 20px 16px 60px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0d47a1 0%, #1a6bff 60%, #42a5f5 100%);
+            color: #fff;
+            border-radius: var(--radius);
+            padding: 28px 36px 24px;
+            margin-bottom: 32px;
+            box-shadow: 0 12px 40px rgba(26, 107, 255, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+        .header::after {
+            content: '';
+            position: absolute;
+            top: -60%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+            margin-bottom: 6px;
+        }
+        .header-top .school {
+            font-size: 1rem;
+            font-weight: 500;
+            opacity: 0.95;
+            letter-spacing: 0.5px;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 4px 18px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .header-top .date {
+            font-size: 0.9rem;
+            opacity: 0.85;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 4px 16px;
+            border-radius: 30px;
+        }
+
+        .header-main {
+            position: relative;
+            z-index: 1;
+            margin-top: 8px;
+        }
+        .header-main h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+        }
+        .header-main h1 .sub {
+            font-size: 1.1rem;
+            font-weight: 400;
+            opacity: 0.9;
+            margin-left: 12px;
+            background: rgba(255, 255, 255, 0.12);
+            padding: 0 16px;
+            border-radius: 30px;
+            display: inline-block;
+        }
+        .header-main .info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px 24px;
+            margin-top: 8px;
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        .header-main .info span {
+            background: rgba(255, 255, 255, 0.12);
+            padding: 2px 14px;
+            border-radius: 20px;
+        }
+
+        .goals {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 24px 30px;
+            margin-bottom: 32px;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--primary);
+        }
+        .goals h2 {
+            font-size: 1.1rem;
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .goals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 8px 20px;
+        }
+        .goals-grid li {
+            list-style: none;
+            font-size: 0.95rem;
+            padding: 4px 0 4px 28px;
+            position: relative;
+            color: var(--text-light);
+        }
+        .goals-grid li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: 700;
+        }
+        .goals-grid .sz {
+            color: #b71c1c;
+        }
+        .goals-grid .sz::before {
+            content: '❤️';
+            color: #b71c1c;
+        }
+
+        .accordion {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .accordion-item {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: border-color var(--transition);
+        }
+        .accordion-item:hover {
+            border-color: var(--primary);
+        }
+
+        .accordion-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 26px;
+            cursor: pointer;
+            user-select: none;
+            gap: 16px;
+            transition: background var(--transition);
+            background: #fafcff;
+        }
+        .accordion-header:hover {
+            background: var(--primary-light);
+        }
+        .accordion-header .left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex: 1;
+            min-width: 0;
+        }
+        .accordion-header .badge {
+            font-size: 0.7rem;
+            font-weight: 600;
+            background: var(--primary);
+            color: #fff;
+            padding: 2px 12px;
+            border-radius: 20px;
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .accordion-header .badge.green {
+            background: #2e7d32;
+        }
+        .accordion-header .title {
+            font-weight: 600;
+            font-size: 1.05rem;
+            color: var(--text);
+        }
+        .accordion-header .icon {
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+        .accordion-header .arrow {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            transition: transform var(--transition);
+            flex-shrink: 0;
+        }
+        .accordion-item.open .arrow {
+            transform: rotate(180deg);
+        }
+
+        .accordion-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.45s cubic-bezier(0.4, 0, 0.2, 1), padding 0.3s ease;
+            padding: 0 26px;
+            background: #fff;
+        }
+        .accordion-item.open .accordion-body {
+            max-height: 2800px;
+            padding: 6px 26px 28px;
+        }
+
+        .accordion-body .content {
+            color: var(--text-light);
+            font-size: 0.98rem;
+        }
+        .accordion-body .content p {
+            margin-bottom: 10px;
+        }
+        .accordion-body .content strong {
+            color: var(--text);
+        }
+        .accordion-body .content ul {
+            padding-left: 24px;
+            margin: 6px 0 12px;
+        }
+        .accordion-body .content ul li {
+            margin-bottom: 4px;
+        }
+
+        .case-box {
+            background: #f0f7ff;
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-top: 14px;
+            border-left: 4px solid var(--secondary);
+            transition: background 0.2s;
+        }
+        .case-box:hover {
+            background: #e3f0ff;
+        }
+        .case-box .label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 4px;
+        }
+        .case-box .label::before {
+            content: '💡';
+            font-size: 1rem;
+        }
+        .case-box p {
+            margin: 0;
+            color: var(--text);
+            font-size: 0.95rem;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px 16px;
+            margin: 8px 0;
+            background: #fafcff;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+        .content-grid .item {
+            font-size: 0.92rem;
+            padding: 2px 0;
+        }
+        .content-grid .item strong {
+            color: var(--primary-dark);
+        }
+
+        .flow-steps {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 8px;
+            margin: 8px 0;
+        }
+        .flow-steps .step {
+            background: #fafcff;
+            border-radius: 10px;
+            padding: 8px 10px;
+            border: 1px solid var(--border);
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        .flow-steps .step strong {
+            color: var(--primary-dark);
+            display: block;
+        }
+
+        .method-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px 16px;
+            margin: 8px 0;
+            background: #fafcff;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+        .method-list .item {
+            font-size: 0.92rem;
+            padding: 2px 0;
+        }
+        .method-list .item strong {
+            color: var(--primary-dark);
+        }
+
+        .tool-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 6px 12px;
+            margin: 8px 0;
+        }
+        .tool-grid .tool {
+            background: #fafcff;
+            border-radius: 8px;
+            padding: 6px 10px;
+            border: 1px solid var(--border);
+            text-align: center;
+            font-size: 0.85rem;
+        }
+        .tool-grid .tool strong {
+            color: var(--primary-dark);
+            display: block;
+        }
+
+        .quiz-section {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 32px 30px;
+            box-shadow: var(--shadow);
+            margin-top: 8px;
+            border: 1px solid var(--border);
+        }
+        .quiz-section h2 {
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+            color: var(--primary-dark);
+        }
+        .quiz-section .sub {
+            color: var(--text-light);
+            margin-bottom: 24px;
+            font-size: 0.95rem;
+        }
+
+        .quiz-item {
+            background: #fafcff;
+            border-radius: 12px;
+            padding: 18px 22px;
+            margin-bottom: 14px;
+            border: 1px solid var(--border);
+            transition: border-color 0.2s;
+        }
+        .quiz-item.correct {
+            border-color: #2e7d32;
+            background: #f1f9f0;
+        }
+        .quiz-item.wrong {
+            border-color: #c62828;
+            background: #fef0f0;
+        }
+        .quiz-item .q {
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 0.98rem;
+        }
+        .quiz-item .q .qnum {
+            color: var(--primary);
+            margin-right: 6px;
+        }
+        .quiz-item .options {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .quiz-item .options label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.15s;
+            font-size: 0.95rem;
+        }
+        .quiz-item .options label:hover {
+            background: var(--primary-light);
+        }
+        .quiz-item .options input[type="radio"] {
+            accent-color: var(--primary);
+            width: 17px;
+            height: 17px;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .quiz-item .feedback {
+            margin-top: 12px;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            display: none;
+        }
+        .quiz-item .feedback.show {
+            display: block;
+        }
+        .quiz-item .feedback.correct {
+            background: #e8f5e9;
+            color: #1e5a1e;
+        }
+        .quiz-item .feedback.wrong {
+            background: #ffebee;
+            color: #a51d1d;
+        }
+
+        .quiz-actions {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        .btn {
+            padding: 12px 34px;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all var(--transition);
+            font-family: var(--font);
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(26, 107, 255, 0.3);
+        }
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(26, 107, 255, 0.35);
+        }
+        .btn-secondary {
+            background: var(--border);
+            color: var(--text);
+        }
+        .btn-secondary:hover {
+            background: #c8d4e0;
+        }
+
+        .quiz-score {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-top: 16px;
+            padding: 12px 20px;
+            background: var(--primary-light);
+            border-radius: 12px;
+            display: inline-block;
+        }
+
+        .sizheng-section {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 32px 30px;
+            box-shadow: var(--shadow);
+            margin-top: 32px;
+            border-left: 5px solid #c62828;
+        }
+        .sizheng-section h2 {
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #b71c1c;
+            margin-bottom: 4px;
+        }
+        .sizheng-section .sub {
+            color: var(--text-light);
+            margin-bottom: 24px;
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .sizheng-card {
+            background: #fafcff;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            margin-bottom: 24px;
+            overflow: hidden;
+            transition: box-shadow 0.3s;
+        }
+        .sizheng-card:hover {
+            box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+        }
+
+        .card-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px 16px;
+            padding: 14px 22px;
+            background: #fff5f5;
+            border-bottom: 1px solid var(--border);
+        }
+        .case-badge {
+            font-weight: 700;
+            color: #b71c1c;
+            font-size: 0.95rem;
+        }
+        .case-tag {
+            background: #ffebee;
+            color: #b71c1c;
+            padding: 2px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .case-date {
+            color: var(--text-light);
+            font-size: 0.8rem;
+            margin-left: auto;
+        }
+
+        .card-body {
+            padding: 20px 22px 24px;
+        }
+        .card-body h4 {
+            font-size: 0.95rem;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+        .case-brief p,
+        .case-analysis ul,
+        .case-interact p {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+        .case-brief {
+            margin-bottom: 16px;
+        }
+        .case-brief strong {
+            color: var(--text);
+        }
+
+        .case-analysis {
+            background: #f0f7ff;
+            border-radius: 10px;
+            padding: 14px 18px;
+            margin-bottom: 16px;
+            border-left: 4px solid var(--primary);
+        }
+        .case-analysis ul {
+            padding-left: 20px;
+            margin: 4px 0 0;
+        }
+        .case-analysis ul li {
+            margin-bottom: 6px;
+        }
+        .case-analysis .sz-point {
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+
+        .case-interact {
+            background: #fafafa;
+            border-radius: 10px;
+            padding: 16px 18px;
+            border: 1px dashed var(--border);
+        }
+        .case-interact .interact-options {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            margin: 6px 0 10px;
+        }
+        .case-interact .interact-options label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 4px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.92rem;
+        }
+        .case-interact .interact-options label:hover {
+            background: var(--primary-light);
+        }
+        .case-interact .interact-options input[type="radio"] {
+            accent-color: var(--primary);
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        .btn-interact {
+            padding: 6px 24px;
+            border: none;
+            border-radius: 20px;
+            background: var(--primary);
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-interact:hover {
+            background: var(--primary-dark);
+        }
+
+        .interact-feedback {
+            margin-top: 10px;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 0.92rem;
+            display: none;
+        }
+        .interact-feedback.show {
+            display: block;
+        }
+        .interact-feedback.correct {
+            background: #e8f5e9;
+            color: #1e5a1e;
+            border-left: 4px solid #2e7d32;
+        }
+        .interact-feedback.wrong {
+            background: #ffebee;
+            color: #a51d1d;
+            border-left: 4px solid #c62828;
+        }
+
+        .sizheng-summary {
+            background: #fff8e1;
+            border-radius: 12px;
+            padding: 20px 24px;
+            border-left: 5px solid #f9a825;
+            margin-top: 8px;
+        }
+        .sizheng-summary h4 {
+            color: #e65100;
+            margin-bottom: 6px;
+        }
+        .sizheng-summary p {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            line-height: 2;
+        }
+        .sizheng-summary strong {
+            color: var(--text);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 32px 0 8px;
+            color: var(--text-light);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border);
+            margin-top: 40px;
+        }
+
+        @media (max-width: 640px) {
+            .header {
+                padding: 20px 18px 18px;
+            }
+            .header-top {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 6px;
+            }
+            .header-main h1 {
+                font-size: 1.6rem;
+            }
+            .header-main h1 .sub {
+                font-size: 0.9rem;
+                margin-left: 0;
+                display: block;
+                margin-top: 4px;
+                padding: 0 12px;
+            }
+            .header-main .info {
+                font-size: 0.85rem;
+                gap: 8px;
+            }
+            .goals {
+                padding: 18px 20px;
+            }
+            .goals-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 4px 12px;
+            }
+            .accordion-header {
+                padding: 14px 16px;
+            }
+            .accordion-header .title {
+                font-size: 0.95rem;
+            }
+            .accordion-body {
+                padding: 0 16px;
+            }
+            .accordion-item.open .accordion-body {
+                padding: 4px 16px 20px;
+            }
+            .quiz-section,
+            .sizheng-section {
+                padding: 22px 16px;
+            }
+            .quiz-item,
+            .card-body {
+                padding: 14px 16px;
+            }
+            .btn {
+                padding: 10px 24px;
+                font-size: 0.9rem;
+            }
+            .card-header {
+                padding: 12px 16px;
+            }
+            .case-tag,
+            .case-date {
+                font-size: 0.7rem;
+            }
+            .content-grid,
+            .method-list {
+                grid-template-columns: 1fr;
+                gap: 4px;
+            }
+            .flow-steps {
+                grid-template-columns: 1fr;
+                gap: 6px;
+            }
+            .tool-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 4px 8px;
+            }
+        }
+        @media (max-width: 420px) {
+            .goals-grid {
+                grid-template-columns: 1fr;
+            }
+            .tool-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- ===== 头部：学校 + 课程标题 + 日期 ===== -->
+        <header class="header">
+            <div class="header-top">
+                <span class="school">🏫 旅游电子商务</span>
+                <span class="date">📅 2026年</span>
+            </div>
+            <div class="header-main">
+                <h1>
+                    模块三 · 任务1
+                    <span class="sub">认识内容营销</span>
+                </h1>
+                <div class="info">
+                    <span>📝 四种内容生产主体</span>
+                    <span>🔄 内容营销六大流程</span>
+                    <span>🎯 旅游内容营销六方法</span>
+                    <span>❤️ 课程思政融入</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- ===== 学习目标 ===== -->
+        <section class="goals">
+            <h2>🎯 学习目标</h2>
+            <ul class="goals-grid">
+                <li>掌握内容营销的定义及BGC/UGC/PGC/OGC四种内容生产主体的区别</li>
+                <li>掌握内容营销的六大流程（选题策划→内容策划→创意内容→素材规划→内容组织→优化传播）</li>
+                <li>掌握旅游内容营销的六大方法</li>
+                <li>了解常用的内容创作工具</li>
+                <li class="sz">❤️ 课程思政：真实传播 · 社会责任 · 尊重原创 · 版权意识</li>
+            </ul>
+        </section>
+
+        <!-- ===== 知识点手风琴 ===== -->
+        <div class="accordion" id="accordion">
+
+            <!-- 知识点1：内容营销定义与生产主体 -->
+            <div class="accordion-item open" data-index="0">
+                <div class="accordion-header">
+                    <div class="left">
+                        <span class="icon">📝</span>
+                        <span class="badge">知识点1</span>
+                        <span class="title">内容营销定义与四种内容生产主体</span>
+                    </div>
+                    <span class="arrow">▾</span>
+                </div>
+                <div class="accordion-body">
+                    <div class="content">
+                        <p><strong>内容营销定义：</strong>让"特定人群能够主动关注"的营销方式。核心是创造有价值的内容吸引用户，而非直接推销产品。</p>
+                        <p><strong>四种内容生产主体：</strong></p>
+                        <div class="content-grid">
+                            <div class="item"><strong>BGC（品牌生产内容）</strong><br>品牌自身生产的内容，如企业官网、官方公众号</div>
+                            <div class="item"><strong>UGC（用户生产内容）</strong><br>用户自发产生的内容，如马蜂窝游记、小红书笔记、抖音用户视频</div>
+                            <div class="item"><strong>PGC（专业生产内容）</strong><br>专业人士/机构生产的内容，如旅游达人的攻略、专业旅游宣传片（有专业背景的UGC）</div>
+                            <div class="item"><strong>OGC（职业生产内容）</strong><br>以职业身份生产的内容，如媒体记者、签约作者（以领取报酬为前提）</div>
+                        </div>
+                        <p><strong>关键区别：</strong>UGC vs PGC（是否有专业知识背景），PGC vs OGC（是否领取报酬）。互联网内容供应仍是泾渭分明的UGC和OGC，PGC是UGC中较精彩的部分。</p>
+                        <div class="case-box">
+                            <div class="label">案例 · 丁真爆火中的内容生产主体</div>
+                            <p>摄影师胡某拍摄的10秒短视频（UGC→PGC）→甘孜文旅推出的宣传片（OGC）→网友自发转发的评论和二创内容（UGC）。不同内容生产主体共同推动了丁真的现象级传播。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 知识点2：内容营销六大流程 -->
+            <div class="accordion-item" data-index="1">
+                <div class="accordion-header">
+                    <div class="left">
+                        <span class="icon">🔄</span>
+                        <span class="badge">知识点2</span>
+                        <span class="title">内容营销六大流程</span>
+                    </div>
+                    <span class="arrow">▾</span>
+                </div>
+                <div class="accordion-body">
+                    <div class="content">
+                        <div class="flow-steps">
+                            <div class="step"><strong>① 内容选题策划</strong><br>精准标签、选题具体有新意</div>
+                            <div class="step"><strong>② 内容策划</strong><br>风格类型、业务领域、推广渠道、周期、受众、目标、品牌传递等九大要素</div>
+                            <div class="step"><strong>③ 创意内容</strong><br>表现内容创意 + 表现形式创意</div>
+                            <div class="step"><strong>④ 素材规划整理</strong><br>素材内容、载体、形式、推广</div>
+                            <div class="step"><strong>⑤ 内容组织</strong><br>创作内容 + 推广内容</div>
+                            <div class="step"><strong>⑥ 优化和传播</strong><br>小范围测试→反馈优化→再测试→大规模传播</div>
+                        </div>
+                        <p>以丁真案例为参考：选题策划（"自然、纯真"标签）→内容策划（故事叙述风格、双11推出）→创意内容（独特高原形象）→素材规划（甘孜风光+丁真形象）→内容组织（视频/软文多渠道发布）→优化传播（持续热搜、免门票活动）。</p>
+                        <div class="case-box">
+                            <div class="label">案例 · 丁真传播链条</div>
+                            <p>"2020年双11丁真10秒视频爆红→网络热议丁真哪里人→微博热搜转发→20岁的丁真红了之后做什么→家乡旅游形象大使"的传播链条，是内容营销流程的经典应用。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 知识点3：旅游内容营销六方法 -->
+            <div class="accordion-item" data-index="2">
+                <div class="accordion-header">
+                    <div class="left">
+                        <span class="icon">🎯</span>
+                        <span class="badge">知识点3</span>
+                        <span class="title">旅游内容营销六大方法</span>
+                    </div>
+                    <span class="arrow">▾</span>
+                </div>
+                <div class="accordion-body">
+                    <div class="content">
+                        <div class="method-list">
+                            <div class="item"><strong>① 营销一种差异化概念</strong><br>人无我有、人有我优、与其更优不如不同</div>
+                            <div class="item"><strong>② 精准定位受众</strong><br>找准受众，了解其喜欢看什么（如暑假产品定位家庭/学生）</div>
+                            <div class="item"><strong>③ 建立用户场景与产品品牌的认知联想</strong><br>让用户看到场景就想到品牌</div>
+                            <div class="item"><strong>④ 用故事来包装</strong><br>好故事能传递情感价值</div>
+                            <div class="item"><strong>⑤ 注重用户体验</strong><br>提高用户黏性的根本</div>
+                            <div class="item"><strong>⑥ 引发传播和曝光</strong><br>内容要成为网络"清流"</div>
+                        </div>
+                        <div class="case-box">
+                            <div class="label">案例 · 丁真案例中的方法应用</div>
+                            <p>差异化概念："高原纯真男孩"（不同于网红脸）；精准定位：向往自然、纯净的旅游爱好者；场景联想：雪山草原→理塘；故事包装：丁真的身世故事；用户体验：四川甘孜A级景区门票全免；传播曝光：16个热搜榜，报道量超百亿。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 知识点4：常用内容创作工具 -->
+            <div class="accordion-item" data-index="3">
+                <div class="accordion-header">
+                    <div class="left">
+                        <span class="icon">🛠️</span>
+                        <span class="badge">知识点4</span>
+                        <span class="title">常用内容创作工具</span>
+                    </div>
+                    <span class="arrow">▾</span>
+                </div>
+                <div class="accordion-body">
+                    <div class="content">
+                        <div class="tool-grid">
+                            <div class="tool"><strong>Canva</strong>模板资源库，快速制作海报</div>
+                            <div class="tool"><strong>创客贴</strong>多平台图形编辑，支持印刷定制</div>
+                            <div class="tool"><strong>Photoshop</strong>专业图像处理</div>
+                            <div class="tool"><strong>美图秀秀</strong>简单易用的图片编辑</div>
+                            <div class="tool"><strong>文案狗</strong>谐音文字词语查找</div>
+                            <div class="tool"><strong>gif5.net</strong>在线GIF制作</div>
+                            <div class="tool"><strong>Venngage</strong>信息图表设计</div>
+                            <div class="tool"><strong>RawShorts</strong>手绘动画制作</div>
+                            <div class="tool"><strong>剪映/快剪辑</strong>短视频编辑</div>
+                        </div>
+                        <p><strong>常用图片素材网站：</strong>包图网、摄图网、花瓣网、昵图网、千图网、视觉中国、站酷（注意版权！）</p>
+                        <div class="case-box">
+                            <div class="label">案例 · 用Canva快速制作旅游宣传海报</div>
+                            <p>旅游公司市场部使用Canva模板，在10分钟内完成了一张"厦门三日游"宣传海报，包含高清图片、品牌Logo、行程亮点和价格信息，极大提升了内容生产效率。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- /accordion -->
+
+        <!-- ===== 课堂小测 ===== -->
+        <section class="quiz-section" id="quiz">
+            <h2>📝 课堂小测 · 内容营销</h2>
+            <p class="sub">共 10 题 · 覆盖内容生产主体、流程、方法 · 提交后查看对错</p>
+
+            <div id="quizContainer">
+                <!-- 由 JS 动态生成 -->
+            </div>
+
+            <div class="quiz-actions">
+                <button class="btn btn-primary" id="submitQuiz">✅ 提交答案</button>
+                <button class="btn btn-secondary" id="resetQuiz">🔄 重新作答</button>
+            </div>
+
+            <div id="scoreDisplay" class="quiz-score" style="display:none;"></div>
+        </section>
+
+        <!-- ===== 课程思政 · 案例研讨专区 ===== -->
+        <section class="sizheng-section" id="sizheng">
+            <h2>❤️ 课程思政 · 案例研讨</h2>
+            <p class="sub">
+                本专区聚焦内容营销中的真实事件，提炼
+                <strong>真实传播、社会责任、尊重原创、版权意识</strong> 等价值导向。
+            </p>
+
+            <!-- 思政案例1：某网红景点因过度营销与实地不符引发争议 -->
+            <div class="sizheng-card">
+                <div class="card-header">
+                    <span class="case-badge">案例一</span>
+                    <span class="case-tag">📸 真实传播 · 社会责任</span>
+                    <span class="case-date">2023年</span>
+                </div>
+                <div class="card-body">
+                    <div class="case-brief">
+                        <h4>📋 案例背景</h4>
+                        <p>
+                            2023年，某短视频平台上多个旅游博主发布"粉红沙滩"打卡视频，画面中沙滩呈现梦幻粉色，吸引大量游客前往。然而实地却是普通沙滩，只是滤镜过度调色导致。游客到达后大失所望，在社交平台曝光"照骗"现象，引发大量投诉。当地文旅部门介入调查，认定部分博主存在虚假宣传行为，对相关账号进行了处罚。这一事件暴露了<strong>内容营销中"过度美化"与"真实传播"之间的冲突</strong>，提醒所有内容创作者：滤镜可以有，但不能失真；推广可以美，但必须真实。
+                        </p>
+                    </div>
+                    <div class="case-analysis">
+                        <h4>💡 思政分析</h4>
+                        <ul>
+                            <li><strong><span class="sz-point">核心思政：真实传播是内容营销的生命线</span></strong> —— 内容营销的本质是传递价值，而不是制造虚假期待。过度美化不仅损害消费者权益，更会毁掉目的地的长期口碑。<strong>真实是最好的创意</strong>，虚假终将被揭穿。</li>
+                            <li><strong>社会责任感：</strong> 内容创作者（尤其是旅游博主）应肩负社会责任，传递真实信息，引导健康消费。</li>
+                            <li><strong>行业警示：</strong> 旅游目的地营销应基于真实资源，通过创意呈现亮点，而不是无中生有。</li>
+                        </ul>
+                    </div>
+                    <div class="case-interact">
+                        <h4>🤔 互动讨论</h4>
+                        <p><strong>【选择题】</strong> 某"粉红沙滩"事件中，博主过度使用滤镜导致游客实地体验落差，主要违背了内容营销的哪项原则？</p>
+                        <div class="interact-options">
+                            <label><input type="radio" name="sz1" value="A" /> A. 差异化概念</label>
+                            <label><input type="radio" name="sz1" value="B" /> B. 真实传播与诚信</label>
+                            <label><input type="radio" name="sz1" value="C" /> C. 精准定位受众</label>
+                            <label><input type="radio" name="sz1" value="D" /> D. 故事包装</label>
+                        </div>
+                        <button class="btn-interact" onclick="checkSZ(1)">查看答案</button>
+                        <div class="interact-feedback" id="sz-feedback-1"></div>
+                        <p style="margin-top:12px;"><strong>【简答题】</strong> 结合案例，谈谈旅游内容营销中"真实"与"美化"的边界在哪里？作为内容创作者，你如何做到既吸引用户又不失真实？</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 思政案例2：某旅游博主因抄袭他人文案引发版权纠纷 -->
+            <div class="sizheng-card">
+                <div class="card-header">
+                    <span class="case-badge">案例二</span>
+                    <span class="case-tag">✍️ 尊重原创 · 版权意识</span>
+                    <span class="case-date">2024年</span>
+                </div>
+                <div class="card-body">
+                    <div class="case-brief">
+                        <h4>📋 案例背景</h4>
+                        <p>
+                            2024年，某知名旅游博主（化名"行摄天下"）被指控抄袭另一位博主的原创旅游攻略文案。经网友对比，其发布的"丽江深度游攻略"与原作者内容相似度超过80%，仅替换了部分图片。原作者在社交平台曝光后，舆论哗然，该博主粉丝大量流失，合作品牌也终止了合作关系。该博主最终公开道歉并删除侵权内容。这一事件再次凸显了<strong>内容营销中版权保护的重要性</strong>，原创是内容创作的生命，抄袭不仅损害他人权益，更毁掉自身信誉。
+                        </p>
+                    </div>
+                    <div class="case-analysis">
+                        <h4>💡 思政分析</h4>
+                        <ul>
+                            <li><strong><span class="sz-point">核心思政：尊重原创，敬畏版权</span></strong> —— 内容是营销的核心资产，抄袭是对他人劳动成果的窃取。<strong>保护知识产权就是保护创新</strong>，每位创作者都应尊重他人版权，同时保护自己的原创。</li>
+                            <li><strong>诚信是个人品牌的基础：</strong> 抄袭行为直接摧毁个人信誉，在社交媒体时代，信誉一旦受损便难以挽回。</li>
+                            <li><strong>正确做法：</strong> 引用他人内容时注明出处，使用原创素材或授权素材，培养"先授权后使用"的习惯。</li>
+                        </ul>
+                    </div>
+                    <div class="case-interact">
+                        <h4>🤔 互动讨论</h4>
+                        <p><strong>【选择题】</strong> 旅游博主因抄袭他人文案被曝光后，最直接的影响是？</p>
+                        <div class="interact-options">
+                            <label><input type="radio" name="sz2" value="A" /> A. 作品质量提升</label>
+                            <label><input type="radio" name="sz2" value="B" /> B. 粉丝和信誉严重受损</label>
+                            <label><input type="radio" name="sz2" value="C" /> C. 获得更多合作机会</label>
+                            <label><input type="radio" name="sz2" value="D" /> D. 被平台推荐</label>
+                        </div>
+                        <button class="btn-interact" onclick="checkSZ(2)">查看答案</button>
+                        <div class="interact-feedback" id="sz-feedback-2"></div>
+                        <p style="margin-top:12px;"><strong>【简答题】</strong> 在内容创作中，你如何平衡"借鉴灵感"与"抄袭"的界限？请分享你的原创保护心得。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 思政案例3：某品牌因虚假宣传被消费者集体投诉 -->
+            <div class="sizheng-card">
+                <div class="card-header">
+                    <span class="case-badge">案例三</span>
+                    <span class="case-tag">⚖️ 诚信经营 · 社会责任</span>
+                    <span class="case-date">2025年</span>
+                </div>
+                <div class="card-body">
+                    <div class="case-brief">
+                        <h4>📋 案例背景</h4>
+                        <p>
+                            2025年初，某在线旅游平台（化名"悦享旅行"）在内容营销中宣传"全网独家·南极15日深度游"，宣称"30年极地探险专家带队""零差评保证"。然而，消费者实际体验后发现，行程与宣传严重不符：领队并非专家，行程缩水，服务标准远低于承诺。50余名消费者联合向监管部门投诉。经调查，该平台存在虚假宣传和欺诈行为，被处以罚款30万元，并被列入失信名单。这一案例警示：<strong>内容营销中的夸大宣传和虚假承诺，终将付出沉重代价</strong>，诚信经营是企业立足之本。
+                        </p>
+                    </div>
+                    <div class="case-analysis">
+                        <h4>💡 思政分析</h4>
+                        <ul>
+                            <li><strong><span class="sz-point">核心思政：诚信经营，言出必行</span></strong> —— 内容营销的承诺必须与产品实际相符。利用信息差夸大宣传，本质上是消费欺诈，严重违背<strong>社会主义核心价值观中的"诚信"</strong>。</li>
+                            <li><strong>社会责任：</strong> 企业不仅要追求利润，更要维护消费者权益，承担社会责任。失去信任的平台终将被市场淘汰。</li>
+                            <li><strong>法律红线：</strong> 《广告法》和《消费者权益保护法》对虚假宣传有明确罚则，企业应主动合规。</li>
+                        </ul>
+                    </div>
+                    <div class="case-interact">
+                        <h4>🤔 互动讨论</h4>
+                        <p><strong>【选择题】</strong> "悦享旅行"因虚假宣传被处罚，主要违反了哪项法律？</p>
+                        <div class="interact-options">
+                            <label><input type="radio" name="sz3" value="A" /> A. 网络安全法</label>
+                            <label><input type="radio" name="sz3" value="B" /> B. 广告法与消费者权益保护法</label>
+                            <label><input type="radio" name="sz3" value="C" /> C. 电子商务法</label>
+                            <label><input type="radio" name="sz3" value="D" /> D. 数据安全法</label>
+                        </div>
+                        <button class="btn-interact" onclick="checkSZ(3)">查看答案</button>
+                        <div class="interact-feedback" id="sz-feedback-3"></div>
+                        <p style="margin-top:12px;"><strong>【简答题】</strong> 结合案例，谈谈内容营销中"承诺"与"兑现"的关系。企业在内容营销中应如何确保宣传内容与产品服务一致？</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 思政小结 -->
+            <div class="sizheng-summary">
+                <h4>📖 课程思政 · 小结</h4>
+                <p>
+                    通过以上案例，我们深刻认识到：<br>
+                    <strong>①</strong> <strong>真实传播</strong>是内容营销的生命线，过度美化和虚假宣传终将损害品牌和消费者利益；<br>
+                    <strong>②</strong> <strong>尊重原创、保护版权</strong>是内容创作者的基本职业素养，抄袭和侵权必将付出代价；<br>
+                    <strong>③</strong> <strong>诚信经营、言行一致</strong>是企业长远发展的根本，虚假承诺终将被市场淘汰。<br><br>
+                    习近平总书记强调："<strong>人无信不立，业无信不兴</strong>"。在内容营销中，我们应坚持"真实、真诚、有温度"的创作态度，用有价值的内容服务用户，用诚信经营赢得市场。
+                </p>
+            </div>
+        </section>
+
+        <!-- ===== 页脚 ===== -->
+        <div class="footer">
+            📚 旅游电子商务 &nbsp;|&nbsp; 模块三 任务1 &nbsp;|&nbsp; 2026年
+        </div>
+
+    </div><!-- /container -->
+
+    <!-- ============================================================ -->
+    <!--  JavaScript 交互                                               -->
+    <!-- ============================================================ -->
+    <script>
+        // ============================================================
+        //  1. 手风琴交互
+        // ============================================================
+        const items = document.querySelectorAll('.accordion-item');
+        items.forEach(item => {
+            const header = item.querySelector('.accordion-header');
+            header.addEventListener('click', () => {
+                const isOpen = item.classList.contains('open');
+                items.forEach(el => el.classList.remove('open'));
+                if (!isOpen) item.classList.add('open');
+            });
+        });
+
+        // ============================================================
+        //  2. 课堂小测数据（10题）
+        // ============================================================
+        const quizData = [
+            { id: 0, question: '内容营销的核心是什么？', options: ['直接推销产品', '创造有价值的内容吸引用户', '大量投放广告', '降低产品价格'], answer: 1 },
+            { id: 1, question: '用户自发产生的游记、笔记属于哪种内容生产类型？', options: ['BGC', 'UGC', 'PGC', 'OGC'], answer: 1 },
+            { id: 2, question: '旅游博主受旅行社邀请拍摄体验视频并收取报酬，属于哪种类型？', options: ['UGC', 'PGC', 'OGC', 'BGC'], answer: 2 },
+            { id: 3, question: '内容营销六大流程中，第一步是？', options: ['内容策划', '创意内容', '内容选题策划', '素材规划'], answer: 2 },
+            { id: 4, question: '丁真案例中，甘孜文旅推出的旅游宣传片属于哪种内容生产类型？', options: ['UGC', 'PGC', 'OGC', 'BGC'], answer: 2 },
+            { id: 5, question: '以下哪项不属于内容营销的六大方法？', options: ['差异化概念', '精准定位受众', '故事包装', '价格战'], answer: 3 },
+            { id: 6, question: '内容营销流程中，"小范围测试→反馈优化→再测试→大规模传播"属于哪个环节？', options: ['内容策划', '创意内容', '内容组织', '优化和传播'], answer: 3 },
+            { id: 7, question: 'PGC与OGC的核心区别是？', options: ['内容质量', '是否领取报酬', '是否专业', '传播渠道'], answer: 1 },
+            { id: 8, question: '以下哪个工具适合快速制作社交媒体宣传海报？', options: ['Photoshop', 'Canva', 'Premiere', 'Audacity'], answer: 1 },
+            { id: 9, question: '旅游内容营销中，"用故事来包装"的主要目的是？', options: ['增加字数', '传递情感价值，增强吸引力', '提高产品价格', '延长阅读时间'], answer: 1 }
+        ];
+
+        // ============================================================
+        //  3. 渲染小测题目
+        // ============================================================
+        const container = document.getElementById('quizContainer');
+
+        function renderQuiz() {
+            let html = '';
+            quizData.forEach((q, idx) => {
+                html += `
+                    <div class="quiz-item" data-qid="${q.id}">
+                        <div class="q"><span class="qnum">${idx + 1}.</span> ${q.question}</div>
+                        <div class="options">
+                            ${q.options.map((opt, oi) => `
+                                <label>
+                                    <input type="radio" name="q${q.id}" value="${oi}" />
+                                    ${String.fromCharCode(65 + oi)}. ${opt}
+                                </label>
+                            `).join('')}
+                        </div>
+                        <div class="feedback" data-feedback="${q.id}"></div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+        renderQuiz();
+
+        // ============================================================
+        //  4. 小测提交 & 重置
+        // ============================================================
+        const submitBtn = document.getElementById('submitQuiz');
+        const resetBtn = document.getElementById('resetQuiz');
+        const scoreDisplay = document.getElementById('scoreDisplay');
+
+        function clearFeedback() {
+            document.querySelectorAll('.feedback').forEach(el => {
+                el.classList.remove('show', 'correct', 'wrong');
+                el.textContent = '';
+            });
+            document.querySelectorAll('.quiz-item').forEach(el => {
+                el.classList.remove('correct', 'wrong');
+            });
+            scoreDisplay.style.display = 'none';
+        }
+
+        function resetRadios() {
+            document.querySelectorAll('.quiz-item input[type="radio"]').forEach(input => {
+                input.checked = false;
+            });
+            clearFeedback();
+        }
+
+        resetBtn.addEventListener('click', resetRadios);
+
+        submitBtn.addEventListener('click', () => {
+            clearFeedback();
+
+            let correctCount = 0;
+            let allAnswered = true;
+
+            quizData.forEach(q => {
+                const selected = document.querySelector(`input[name="q${q.id}"]:checked`);
+                const feedbackEl = document.querySelector(`.feedback[data-feedback="${q.id}"]`);
+                const itemEl = feedbackEl.closest('.quiz-item');
+
+                if (!selected) {
+                    allAnswered = false;
+                    feedbackEl.textContent = '⚠️ 请选择一个选项';
+                    feedbackEl.className = 'feedback show wrong';
+                    itemEl.classList.add('wrong');
+                    return;
+                }
+
+                const val = parseInt(selected.value);
+                const isCorrect = (val === q.answer);
+
+                if (isCorrect) {
+                    correctCount++;
+                    feedbackEl.textContent = '✅ 回答正确！';
+                    feedbackEl.className = 'feedback show correct';
+                    itemEl.classList.add('correct');
+                } else {
+                    const correctText = q.options[q.answer];
+                    feedbackEl.textContent = `❌ 回答错误。正确答案是：${String.fromCharCode(65 + q.answer)}. ${correctText}`;
+                    feedbackEl.className = 'feedback show wrong';
+                    itemEl.classList.add('wrong');
+                }
+            });
+
+            const total = quizData.length;
+            scoreDisplay.style.display = 'inline-block';
+            scoreDisplay.textContent = `📊 得分：${correctCount} / ${total}  （${Math.round(correctCount / total * 100)}%）`;
+            scoreDisplay.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+
+        // ============================================================
+        //  5. 课程思政互动答题
+        // ============================================================
+        const szAnswers = {
+            1: { correct: 'B', explain: '✅ 正确！"粉红沙滩"事件中，博主过度使用滤镜导致游客实地体验落差，违背了真实传播与诚信原则。' },
+            2: { correct: 'B', explain: '✅ 正确！抄袭行为直接导致粉丝和信誉严重受损，这是内容创作者最直接的代价。' },
+            3: { correct: 'B', explain: '✅ 正确！该平台因虚假宣传和欺诈行为，违反了《广告法》和《消费者权益保护法》。' }
+        };
+
+        function checkSZ(caseId) {
+            const radios = document.querySelectorAll(`input[name="sz${caseId}"]`);
+            let selected = null;
+            radios.forEach(r => { if (r.checked) selected = r.value; });
+
+            const feedback = document.getElementById(`sz-feedback-${caseId}`);
+            const data = szAnswers[caseId];
+
+            if (!selected) {
+                feedback.textContent = '⚠️ 请先选择一个选项再查看答案。';
+                feedback.className = 'interact-feedback show wrong';
+                return;
+            }
+
+            if (selected === data.correct) {
+                feedback.textContent = data.explain;
+                feedback.className = 'interact-feedback show correct';
+            } else {
+                const optionLabels = ['A', 'B', 'C', 'D'];
+                const correctLabel = optionLabels[data.correct.charCodeAt(0) - 65];
+                feedback.textContent = `❌ 回答错误。正确答案是 ${correctLabel}。${data.explain.replace('✅ 正确！', '')}`;
+                feedback.className = 'interact-feedback show wrong';
+            }
+        }
+
+        // ============================================================
+        //  6. 初始展开第一个知识点
+        // ============================================================
+        (function initAccordion() {
+            const openItems = document.querySelectorAll('.accordion-item.open');
+            if (openItems.length > 1) {
+                openItems.forEach((el, idx) => {
+                    if (idx > 0) el.classList.remove('open');
+                });
+            }
+            if (openItems.length === 0) {
+                const first = document.querySelector('.accordion-item');
+                if (first) first.classList.add('open');
+            }
+        })();
+
+        console.log('✅ 模块三 任务1 学习页面已加载');
+        console.log('📝 小测共 ' + quizData.length + ' 题，思政专区含3个案例。');
+    </script>
+</body>
+</html>
